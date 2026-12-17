@@ -84,6 +84,34 @@
       font-weight: 700;
     }
 
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .header-nav a {
+      padding: 9px 12px;
+      border-radius: 999px;
+      font-size: .82rem;
+      font-weight: 850;
+      text-decoration: none;
+    }
+
+    .header-nav a:hover {
+      background: var(--purple-light);
+    }
+
+    .header-nav .gallery-nav-link {
+      background: #ef75a6;
+      color: #fff;
+    }
+
+    .header-nav .gallery-nav-link:hover {
+      background: #df608f;
+    }
+
     .page-wrap {
       width: min(1120px, calc(100% - 40px));
       margin: 0 auto;
@@ -255,6 +283,32 @@
       color: #5143c9;
       font-size: .76rem;
       font-weight: 750;
+    }
+
+    .fortune-result {
+      min-height: 1.25rem;
+      margin: 8px 0 10px;
+      color: #5143c9;
+      font-size: 1.05rem;
+      font-weight: 850;
+    }
+
+    .fortune-button {
+      width: 100%;
+      margin-top: 8px;
+      border: 0;
+      border-radius: 999px;
+      background: #ef75a6;
+      color: #fff;
+      padding: 11px 16px;
+      font: inherit;
+      font-weight: 850;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(239, 117, 166, .22);
+    }
+
+    .fortune-button:active {
+      transform: translateY(1px);
     }
 
     .spark {
@@ -911,7 +965,8 @@
       .site-header { min-height: 58px; padding: 8px 16px; }
       .brand { font-size: .84rem; }
       .brand-mark { width: 34px; height: 34px; }
-      .header-note { font-size: .7rem; }
+      .header-nav { gap: 2px; }
+      .header-nav a { padding: 8px 7px; font-size: .72rem; }
       .page-wrap { width: min(100% - 28px, 520px); }
       .hero {
         min-height: 0;
@@ -970,11 +1025,14 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="#" aria-label="にゃんこおみくじハンズオンのトップ">
+    <a class="brand" href="#top" aria-label="にゃんこおみくじハンズオンのトップ">
       <span class="brand-mark" aria-hidden="true">🐱</span>
       <span>はじめてのAIハンズオン</span>
     </a>
-    <span class="header-note">講師：ほそじゅん</span>
+    <nav class="header-nav" aria-label="ページ内ナビゲーション">
+      <a href="#learning" id="header-learning-link">ハンズオン</a>
+      <a class="gallery-nav-link" href="#gallery">アプリギャラリー</a>
+    </nav>
   </header>
 
   <main>
@@ -1005,8 +1063,10 @@
           <span class="tiny-label">TODAY'S FORTUNE</span>
           <div class="cat-face" aria-hidden="true">🐱</div>
           <h2>にゃんこおみくじ</h2>
-          <span class="fortune-pill">🌈 ラッキーカラー</span>
-          <span class="fortune-pill">🍮 ラッキーフード</span>
+          <p class="fortune-result" id="fortune-result" aria-live="polite">今日の運勢を占おう</p>
+          <span class="fortune-pill" id="lucky-color">🌈 ラッキーカラー</span>
+          <span class="fortune-pill" id="lucky-food">🍮 ラッキーフード</span>
+          <button class="fortune-button" id="fortune-button" type="button">おみくじを引く！</button>
         </div>
       </div>
     </section>
@@ -1212,6 +1272,12 @@
               <li><span class="check-icon">3</span><span>画面に案内が出た場合は、サインインなど必要な準備をする</span></li>
             </ul>
             <a class="primary-button" href="https://app.netlify.com/drop" target="_blank" rel="noopener noreferrer">Netlify Drop を開く ↗</a>
+            <a class="primary-button" href="netlify.html" target="_blank" rel="noopener noreferrer" style="margin-left: 8px;">画面別の補足ガイド ↗</a>
+            <a class="primary-button" href="Netlify.pptx" download style="margin-left: 8px;">操作手順書を保存 ↓</a>
+            <div class="info-box warning" role="note" aria-label="操作画面の更新について">
+              <span class="info-icon" aria-hidden="true">ℹ️</span>
+              <p><strong>この情報は2026年12月17日時点のものです。</strong>Netlifyの画面更新や利用環境によって、PPTXやこのガイド通りに進めないことがあります。表示されているボタンや案内を確認し、似た操作へ読み替えて進めてください。</p>
+            </div>
             <div class="info-box warning"><span class="info-icon" aria-hidden="true">🔒</span><p>公開すると、URLを知っている人が誰でも見られます。個人情報・パスワード・APIキーがファイルに入っていないか、公開前に確認しましょう。</p></div>
             <div class="term-row"><span class="term-tag">ことば</span><p><strong>Netlify Drop</strong>：ファイルやフォルダーを置いて、Webサイトを公開できるサービス。</p></div>
           </section>
@@ -1243,15 +1309,15 @@
           </section>
 
           <section class="lesson-step" data-step="8" aria-labelledby="step-title-9" hidden>
-            <div class="lesson-kicker"><span class="step-badge">手順 9 / 10</span><span class="lesson-duration">ログイン方法の例</span></div>
+            <div class="lesson-kicker"><span class="step-badge">手順 9 / 10</span><span class="lesson-duration">アカウントでログイン</span></div>
             <h2 id="step-title-9">ログインしよう</h2>
-            <p class="lesson-intro">ログイン方法はいくつかあります。ここでは例として、Gmail（Google）を使ったログイン手順を紹介します。</p>
+            <p class="lesson-intro">Google、GitHub、メールなどは、アカウントにログインするための方法です。ここでは例として、Googleアカウントで進める手順を紹介します。</p>
             <ul class="instruction-list">
               <li><span class="check-icon">1</span><span>Netlifyの画面で <strong>Claim this site</strong> を押す</span></li>
               <li><span class="check-icon">2</span><span><strong>Continue with Google</strong> を選ぶ</span></li>
               <li><span class="check-icon">3</span><span>Googleの画面で、自分のGmailアドレスを選ぶ</span></li>
             </ul>
-            <div class="info-box"><span class="info-icon" aria-hidden="true">🔐</span><p>ログインはNetlifyとGoogleの公式画面で行います。<strong>このハンズオンページやAIチャットに、パスワードを入力・共有する必要はありません。</strong>画面に自分のメールアドレスが表示されても、他の人に見せたりスクリーンショットを共有したりしないでください。</p></div>
+            <div class="info-box"><span class="info-icon" aria-hidden="true">🔐</span><p><strong>パスキーは、Googleと並ぶログイン方法ではなく追加の本人確認です。</strong>ログイン後にWindows Hello、スマートフォン、セキュリティキー、PINなどが表示されたら、自分の画面案内に従います。画面に別の方法を選ぶ案内が出た場合は「サインイン オプション」などから進めます。</p></div>
             <div class="term-row"><span class="term-tag">ことば</span><p><strong>Claim this site</strong>：アップロードしたサイトを、自分のNetlifyアカウントに登録すること。</p></div>
           </section>
 
@@ -1293,6 +1359,17 @@
             <details>
               <summary>公開するときの安全チェック</summary>
               <div><ul><li>公開サイトはURLを知っている人なら誰でも見られます</li><li>個人情報・パスワード・APIキーなどをファイルに書かない</li><li>入力・保存をしないアプリであることを確認する</li><li>人に見られてよい内容かを確認してから公開する</li></ul></div>
+            </details>
+            <details>
+              <summary>公開方法は何パターンある？</summary>
+              <div>
+                <ul>
+                  <li><strong>ブラウザー確認パターン：</strong>公開前に<code>index.html</code>をダブルクリックして動作を確認する</li>
+                  <li><strong>Netlify Dropパターン：</strong>ファイルまたはフォルダーをドラッグ＆ドロップして公開する</li>
+                  <li><strong>公開後チェックパターン：</strong>公開URLをスマートフォンや別ブラウザーでも開く</li>
+                  <li><strong>トラブル確認パターン：</strong>ファイル名、フォルダー階層、デプロイ状況、ブラウザーキャッシュを順に確認する</li>
+                </ul>
+              </div>
             </details>
           </section>
 
@@ -1357,6 +1434,7 @@
       const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Qe2mnM14yXCvcseV4Oj-Tw_1pPct12V";
       const GALLERY_ENDPOINT = `${SUPABASE_URL}/rest/v1/student_app_gallery`;
       const startButton = document.getElementById("start-button");
+      const headerLearningLink = document.getElementById("header-learning-link");
       const learning = document.getElementById("learning");
       const steps = Array.from(document.querySelectorAll(".lesson-step"));
       const stepLinks = Array.from(document.querySelectorAll(".step-link"));
@@ -1375,8 +1453,26 @@
       const galleryForm = document.getElementById("gallery-form");
       const galleryStatus = document.getElementById("gallery-status");
       const gallerySubmit = document.getElementById("gallery-submit");
+      const fortuneButton = document.getElementById("fortune-button");
+      const fortuneResult = document.getElementById("fortune-result");
+      const luckyColor = document.getElementById("lucky-color");
+      const luckyFood = document.getElementById("lucky-food");
       let currentStep = 0;
       let selectedPrompt = "cat";
+
+      const fortunes = ["大吉", "中吉", "小吉", "吉", "末吉"];
+      const colors = ["ピンク", "水色", "黄色", "グリーン", "紫"];
+      const foods = ["カツオ節", "チーズ", "ササミ", "かつお節", "ちゅ～る"];
+
+      function drawFortune() {
+        const fortuneIndex = Math.floor(Math.random() * fortunes.length);
+        const colorIndex = Math.floor(Math.random() * colors.length);
+        const foodIndex = Math.floor(Math.random() * foods.length);
+        fortuneResult.textContent = `今日の運勢は「${fortunes[fortuneIndex]}」`;
+        luckyColor.textContent = `🌈 ${colors[colorIndex]}`;
+        luckyFood.textContent = `🍮 ${foods[foodIndex]}`;
+        fortuneButton.textContent = "もう一度引く！";
+      }
 
       function setGalleryStatus(message, isError = false) {
         galleryStatus.textContent = message;
@@ -1606,6 +1702,11 @@
       }
 
       startButton.addEventListener("click", startHandsOn);
+      headerLearningLink.addEventListener("click", (event) => {
+        event.preventDefault();
+        startHandsOn();
+      });
+      fortuneButton.addEventListener("click", drawFortune);
       previousButton.addEventListener("click", () => showStep(currentStep - 1));
       nextButton.addEventListener("click", () => {
         if (currentStep === steps.length - 1) {
