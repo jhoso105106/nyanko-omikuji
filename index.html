@@ -169,6 +169,18 @@
 
     .hero-lead strong { color: var(--ink); }
 
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-actions .service-link {
+      min-height: 58px;
+      justify-content: center;
+    }
+
     .primary-button {
       display: inline-flex;
       min-height: 58px;
@@ -1046,9 +1058,15 @@
           <strong>プログラミングの知識がなくてもOK！</strong><br>
           最後は自分だけのURLで、世界に公開できます。
         </p>
-        <button class="primary-button" id="start-button" type="button">
-          ハンズオンを始める <span aria-hidden="true">→</span>
-        </button>
+        <div class="hero-actions">
+          <button class="primary-button" id="start-button" type="button">
+            ハンズオンを始める <span aria-hidden="true">→</span>
+          </button>
+          <a class="service-link" href="https://serene-hotteok-e0f66f.netlify.app" target="_blank" rel="noopener noreferrer">
+            <span>🐱 講師の公開サンプルを見る ↗</span>
+            <small class="service-url">完成例を最初に確認</small>
+          </a>
+        </div>
         <div class="hero-meta" aria-label="ハンズオンの概要">
           <span>🕒 目安 15〜20分</span>
           <span>💻 パソコン推奨</span>
@@ -1331,7 +1349,6 @@
               <li><span class="check-icon">3</span><span>URLを開いて動作を確かめ、共有する場合は友だちに送る</span></li>
             </ul>
             <span class="url-display">https://あなたのサイト名.netlify.app</span>
-            <a class="service-link" href="https://serene-hotteok-e0f66f.netlify.app" target="_blank" rel="noopener noreferrer"><span>🐱 講師の公開サンプルを見る ↗</span><small class="service-url">https://serene-hotteok-e0f66f.netlify.app</small></a>
             <div class="info-box warning"><span class="info-icon" aria-hidden="true">🌍</span><p>「Public」にすると、URLを知っている人なら誰でも見られます。個人情報・パスワード・APIキーなどがファイルに含まれていないか確認してから公開してください。</p></div>
             <div class="finish-panel">
               <h3>🎉 おつかれさまでした！</h3>
